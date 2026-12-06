@@ -1,0 +1,9 @@
+name = "cakra-tka-nganjuk"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "dist"
+
+[vars]
+INTERNAL_EMAIL_DOMAIN = "cakra-tka.nganjuk.id"
+GEMINI_MODEL = "gemini-2.0-flash"
+ALLOWED_ORIGINS = "*"
