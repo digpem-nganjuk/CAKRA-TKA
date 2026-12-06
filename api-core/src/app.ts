@@ -66,8 +66,9 @@ export function createApp(resolveEnv: () => EnvConfig): Hono<{ Variables: AppVar
 
 export function envFromProcess(): EnvConfig {
   return {
-    SUPABASE_URL: process.env.SUPABASE_URL || "",
-    SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY || "",
+    SUPABASE_URL: process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "",
+    SUPABASE_ANON_KEY:
+      process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "",
     SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
     INTERNAL_EMAIL_DOMAIN: process.env.INTERNAL_EMAIL_DOMAIN || "cakra-tka.nganjuk.id",
     ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS || "*",

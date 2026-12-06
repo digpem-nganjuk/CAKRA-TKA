@@ -154,16 +154,16 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 DECLARE
-    current_role TEXT;
+    v_role TEXT;
 BEGIN
     -- Lewati jika dijalankan oleh service_role / postgres admin langsung tanpa auth.uid()
     IF auth.uid() IS NULL THEN
         RETURN NEW;
     END IF;
 
-    current_role := public.get_my_role();
+    v_role := public.get_my_role();
 
-    IF current_role = 'pengawas' THEN
+    IF v_role = 'pengawas' THEN
         IF NEW.npsn IS DISTINCT FROM OLD.npsn
            OR NEW.academic_year IS DISTINCT FROM OLD.academic_year
            OR NEW.scores_bind IS DISTINCT FROM OLD.scores_bind
